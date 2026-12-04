@@ -67,6 +67,12 @@ function App() {
   const [cartCount, setCartCount] = useState(0);
   const [favorites, setFavorites] = useState([]);
   const [cartOpen, setCartOpen] = useState(false);
+  const [checkoutStep, setCheckoutStep] = useState('cart');
+  const [paymentMethod, setPaymentMethod] = useState('cash');
+  const [customerName, setCustomerName] = useState('');
+  const [phone, setPhone] = useState('');
+  const [deliveryNotes, setDeliveryNotes] = useState('');
+  const [orderNumber, setOrderNumber] = useState('');
 
   const visibleRestaurants = useMemo(() => restaurants.filter((restaurant) => {
     const matchesCategory = activeCategory === 'Όλα' || restaurant.category === activeCategory;
@@ -79,6 +85,22 @@ function App() {
     setFavorites((current) => current.includes(name)
       ? current.filter((favorite) => favorite !== name)
       : [...current, name]);
+  };
+
+  const openCart = () => {
+    setCheckoutStep('cart');
+    setCartOpen(true);
+  };
+
+  const closeCart = () => {
+    setCartOpen(false);
+  };
+
+  const submitOrder = (event) => {
+    event.preventDefault();
+    setOrderNumber(`ΠΤ-${String(Date.now()).slice(-6)}`);
+    setCheckoutStep('success');
+    setCartCount(0);
   };
 
   return (
@@ -101,7 +123,7 @@ function App() {
         </nav>
         <div className="header-actions">
           <button className="login-button" type="button">Σύνδεση</button>
-          <button className="cart-button" type="button" onClick={() => setCartOpen(true)} aria-label={`Καλάθι, ${cartCount} προϊόντα`}>
+          <button className="cart-button" type="button" onClick={openCart} aria-label={`Καλάθι, ${cartCount} προϊόντα`}>
             <ShoppingBag size={18} /><span>Καλάθι</span><span className="cart-count">{cartCount}</span>
           </button>
         </div>
@@ -152,7 +174,51 @@ function App() {
 
       <footer className="site-footer"><a className="brand footer-brand" href="#top"><span className="brand-mark"><span /></span><span>στο<span className="brand-word-accent">πιάτο</span></span></a><span>Τοπικές γεύσεις, κάθε μέρα.</span><span className="footer-copy">© 2025 Στο Πιάτο</span></footer>
 
-      {cartOpen && <div className="modal-backdrop" onClick={() => setCartOpen(false)}><section className="cart-panel" role="dialog" aria-modal="true" aria-labelledby="cart-title" onClick={(event) => event.stopPropagation()}><div className="cart-panel-head"><div><span className="section-kicker">ΚΑΤΙ ΝΟΣΤΙΜΟ ΞΕΚΙΝΑ</span><h2 id="cart-title">Το καλάθι σου</h2></div><button type="button" className="close-cart" onClick={() => setCartOpen(false)} aria-label="Κλείσιμο"><X size={20} /></button></div>{cartCount > 0 ? <><div className="cart-item"><span className="cart-item-icon">🥡</span><div><strong>Επιλογές γειτονιάς</strong><small>{cartCount} προσθήκες από εστιατόρια</small></div><div className="quantity-control"><button type="button" onClick={() => setCartCount((count) => Math.max(0, count - 1))} aria-label="Αφαίρεση"><Minus size={14} /></button><span>{cartCount}</span><button type="button" onClick={() => setCartCount((count) => count + 1)} aria-label="Προσθήκη"><Plus size={14} /></button></div></div><button className="checkout-button" type="button">Συνέχεια στην παραγγελία <ArrowRight size={17} /></button></> : <div className="empty-cart"><span>🛍️</span><h3>Το καλάθι είναι άδειο</h3><p>Βρες κάτι νόστιμο στη γειτονιά σου.</p><button type="button" onClick={() => setCartOpen(false)}>Βρες φαγητό</button></div>}</section></div>}
+      {cartOpen && (
+        <div className="modal-backdrop" onClick={closeCart}>
+          <section className="cart-panel" role="dialog" aria-modal="true" aria-labelledby="cart-title" onClick={(event) => event.stopPropagation()}>
+            <div className="cart-panel-head">
+              <div>
+                <span className="section-kicker">{checkoutStep === 'checkout' ? 'ΤΕΛΙΚΑ ΣΤΟΙΧΕΙΑ' : checkoutStep === 'success' ? 'Η ΠΑΡΑΓΓΕΛΙΑ ΕΓΙΝΕ' : 'ΚΑΤΙ ΝΟΣΤΙΜΟ ΞΕΚΙΝΑ'}</span>
+                <h2 id="cart-title">{checkoutStep === 'checkout' ? 'Ολοκλήρωση παραγγελίας' : checkoutStep === 'success' ? 'Ευχαριστούμε!' : 'Το καλάθι σου'}</h2>
+              </div>
+              <button type="button" className="close-cart" onClick={closeCart} aria-label="Κλείσιμο"><X size={20} /></button>
+            </div>
+
+            {checkoutStep === 'cart' && (
+              cartCount > 0 ? (
+                <>
+                  <div className="cart-item"><span className="cart-item-icon">🥡</span><div><strong>Επιλογές γειτονιάς</strong><small>{cartCount} προσθήκες από εστιατόρια</small></div><div className="quantity-control"><button type="button" onClick={() => setCartCount((count) => Math.max(0, count - 1))} aria-label="Αφαίρεση"><Minus size={14} /></button><span>{cartCount}</span><button type="button" onClick={() => setCartCount((count) => count + 1)} aria-label="Προσθήκη"><Plus size={14} /></button></div></div>
+                  <div className="cart-summary"><span>Υποσύνολο</span><strong>~ {(cartCount * 12.5).toFixed(2)}€</strong></div>
+                  <button className="checkout-button" type="button" onClick={() => setCheckoutStep('checkout')}>Συνέχεια στην παραγγελία <ArrowRight size={17} /></button>
+                </>
+              ) : (
+                <div className="empty-cart"><span>🛍️</span><h3>Το καλάθι είναι άδειο</h3><p>Βρες κάτι νόστιμο στη γειτονιά σου.</p><button type="button" onClick={closeCart}>Βρες φαγητό</button></div>
+              )
+            )}
+
+            {checkoutStep === 'checkout' && (
+              <form className="checkout-form" onSubmit={submitOrder}>
+                <label><span>Ονοματεπώνυμο</span><input value={customerName} onChange={(event) => setCustomerName(event.target.value)} required placeholder="Πώς σε λένε;" /></label>
+                <label><span>Τηλέφωνο</span><input value={phone} onChange={(event) => setPhone(event.target.value)} required type="tel" placeholder="69..." /></label>
+                <label><span>Διεύθυνση παράδοσης</span><input value={address} onChange={(event) => setAddress(event.target.value)} required /></label>
+                <label><span>Σημειώσεις (προαιρετικό)</span><textarea value={deliveryNotes} onChange={(event) => setDeliveryNotes(event.target.value)} placeholder="Όροφος, κουδούνι, οδηγίες..." /></label>
+                <fieldset className="payment-options">
+                  <legend>Τρόπος πληρωμής</legend>
+                  <label className={paymentMethod === 'cash' ? 'selected' : ''}><input type="radio" name="payment" value="cash" checked={paymentMethod === 'cash'} onChange={() => setPaymentMethod('cash')} /><span>💵 Μετρητά</span></label>
+                  <label className={paymentMethod === 'card' ? 'selected' : ''}><input type="radio" name="payment" value="card" checked={paymentMethod === 'card'} onChange={() => setPaymentMethod('card')} /><span>💳 Κάρτα</span></label>
+                </fieldset>
+                {paymentMethod === 'card' && <p className="demo-payment-note">Αυτό είναι demo. Δεν θα γίνει πραγματική χρέωση ή αποθήκευση στοιχείων κάρτας.</p>}
+                <div className="checkout-actions"><button type="button" className="back-button" onClick={() => setCheckoutStep('cart')}>Πίσω</button><button className="checkout-button" type="submit">Ολοκλήρωση παραγγελίας <ArrowRight size={17} /></button></div>
+              </form>
+            )}
+
+            {checkoutStep === 'success' && (
+              <div className="order-success"><span>✓</span><h3>Η παραγγελία καταχωρήθηκε</h3><p>Αριθμός παραγγελίας: <strong>{orderNumber}</strong></p><p>Θα ενημερωθείς στο τηλέφωνο που έδωσες.</p><button type="button" onClick={closeCart}>Κλείσιμο</button></div>
+            )}
+          </section>
+        </div>
+      )}
     </div>
   );
 }
