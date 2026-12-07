@@ -1,6 +1,6 @@
 # Sto Piato
 
-A food delivery application built with React. It showcases local restaurants and lets visitors search, filter, and add selections to a demo cart.
+A Greek food delivery storefront built with React. Browse sample local restaurants and category menus, add products to a demo cart, and try the checkout flow.
 
 ## Getting Started
 
@@ -24,17 +24,41 @@ Useful commands:
 
 ## Features
 
-- Search restaurants by name and cuisine.
-- Filter by category, including pizza, burgers, sushi, and coffee.
+- Browse 11 food categories, each with 10 sample products.
+- View a short description for every product.
+- Filter products and restaurants by the selected category and search query.
 - Add and remove restaurants from favorites.
-- Demo cart with an item counter.
+- Open product details, request ingredient removals, select category-specific extras, and add preparation notes.
+- Add products to the cart, update quantities, and view the subtotal.
+- Demo checkout form with delivery details and payment method selection.
 - Responsive layout for mobile and desktop.
+
+## Product Images
+
+Product and restaurant images use Unsplash by default. To use your own images, add them under `public/images/`. Vite serves files in `public` from the site root, so `public/images/products/pizza/margarita.webp` is referenced in the app as `/images/products/pizza/margarita.webp`.
+
+An example folder layout:
+
+```text
+public/
+└── images/
+    ├── products/
+    │   ├── pizza/
+    │   ├── salads/
+    │   ├── burgers/
+    │   └── ...
+    └── restaurants/
+```
+
+In `src/App.jsx`, replace entries in `productImages` with local paths. Keep each image list in the same order as its product names in `productMenus`; add 10 paths per category to give each of its 10 products a distinct image. Restaurant cover images can be set using the same paths in each restaurant's `image` field. The `imageUrl` helper passes local paths through and continues to support Unsplash photo IDs.
+
+Use descriptive, lowercase filenames such as `margarita.webp` or `caesar-salad.webp`. Optimized WebP or JPEG images around 800 × 600 pixels are suitable for product cards.
 
 ## How It Works
 
 The application starts from `index.html`, which contains the `#root` element. `src/main.jsx` creates the React root and renders the `App` component.
 
-`src/App.jsx` contains the category and restaurant data, along with the main page logic. `useState` stores user selections such as the active category, search query, and cart contents. The restaurant list is filtered by category and search query, and the results are rendered as React components.
+`src/App.jsx` contains the sample category menus, product descriptions, product and restaurant data, image mappings, and main page logic. `useState` stores selections such as the active category, search query, favorites, cart contents, product customizations, and checkout form. Selecting a category filters the products and restaurants. Product customizations are kept with the cart item; identical customizations share a quantity, while different customizations remain separate items. Ingredients to remove and extra ingredients are selected from category-specific checkboxes; preparation notes are entered per product.
 
 `src/styles.css` contains the styles, responsive breakpoints, and animations. `package.json` defines the dependencies and available npm commands.
 
@@ -44,14 +68,16 @@ The application starts from `index.html`, which contains the `#root` element. `s
 .
 ├── index.html
 ├── package.json
+├── public
+│   └── images          # Optional local product and restaurant images
 └── src
-	├── App.jsx
-	├── main.jsx
-	└── styles.css
+    ├── App.jsx
+    ├── main.jsx
+    └── styles.css
 ```
 
 ## Current Limitations
 
-This is a frontend demo. Restaurant listings and prices are sample data, and the cart only works in the browser; it does not place real orders. There is no backend, user authentication, or payment processing yet. Images and fonts are loaded from external services, so an internet connection is required to display them.
+This is a frontend demo. Restaurant listings, products, and prices are sample data. Checkout displays a demo confirmation but does not submit a real order or charge a payment method. There is no backend, user authentication, or payment processing yet. Unsplash images and fonts are loaded from external services; replacing images with local files avoids the external image dependency.
 
 To share the application with recruiters through a public link, deploy it to a hosting service such as Vercel or Netlify. `npm start` runs the application locally or in Codespaces, but does not create a public website by itself.

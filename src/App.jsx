@@ -112,6 +112,141 @@ const productMenus = {
   Μεξικάνικο: ['Tacos al pastor', 'Chicken burrito', 'Beef quesadilla', 'Nachos με guacamole', 'Burrito bowl', 'Tacos με γαρίδες', 'Veggie fajitas', 'Quesadilla κοτόπουλο', 'Chili con carne', 'Loaded nachos'],
 };
 
+const productDescriptions = {
+  Pizza: [
+    'Κλασικός συνδυασμός ντομάτας, μοτσαρέλας και φρέσκου βασιλικού.',
+    'Πλούσια πίτσα με λιωμένο τυρί και πικάντικο πεπερόνι.',
+    'Τέσσερα τυριά σε ισορροπία, πάνω σε φρεσκοψημένη ζύμη.',
+    'Προσούτο, ρόκα και παρμεζάνα σε λεπτή ιταλική βάση.',
+    'Κοτόπουλο BBQ με καπνιστή σάλτσα και λιωμένο τυρί.',
+    'Πίτσα με πιπεριές, ελιές, κρεμμύδι και φέτα.',
+    'Αρωματικά μανιτάρια με τρούφα και κρεμώδη υφή.',
+    'Σπανάκι και φέτα σε ελαφριά, τραγανή ζύμη.',
+    'Πικάντικο σαλάμι και τυρί για έντονη, γεμάτη γεύση.',
+    'Φυτική επιλογή με πολύχρωμα λαχανικά και vegan τυρί.',
+  ],
+  Burger: [
+    'Μοσχαρίσιο burger με cheddar, μαρούλι και σπιτική σως.',
+    'Διπλό smash burger με δύο μπιφτέκια και λιωμένο τυρί.',
+    'Τραγανό φιλέτο κοτόπουλου με μαρούλι και δροσερή σως.',
+    'Μοσχαρίσιο burger με bacon, BBQ σως και cheddar.',
+    'Μανιτάρια σχάρας και ελβετικό τυρί σε αφράτο ψωμάκι.',
+    'Πικάντικο burger με jalapeños και δροσερή σάλτσα.',
+    'Μοσχαρίσιο burger με έντονο blue cheese και φρέσκο μαρούλι.',
+    'Κοτόπουλο με αβοκάντο και δροσερή σως.',
+    'Bacon και cheddar σε ζουμερό μοσχαρίσιο burger.',
+    'Αρωματική σως τρούφας με παρμεζάνα και μοσχαρίσιο μπιφτέκι.',
+  ],
+  Σουβλάκι: [
+    'Χοιρινό σουβλάκι σε πίτα με ντομάτα, κρεμμύδι και τζατζίκι.',
+    'Καλαμάκι κοτόπουλο σε πίτα με φρέσκα λαχανικά και σως.',
+    'Γύρος χοιρινός με πίτα, ντομάτα, κρεμμύδι και τζατζίκι.',
+    'Γύρος κοτόπουλο σε πίτα με λαχανικά και δροσερή σως.',
+    'Μερίδα από ζουμερά χοιρινά καλαμάκια, ψημένα στη σχάρα.',
+    'Καλαμάκια κοτόπουλου με αρωματικά και συνοδευτικά.',
+    'Χορταστική σκεπαστή με γύρο, τυρί και πατάτες.',
+    'Κεμπάπ στη σχάρα σε πίτα με ντομάτα και κρεμμύδι.',
+    'Ψητό χαλούμι σε πίτα με φρέσκα λαχανικά.',
+    'Ποικιλία κρεατικών σχάρας με συνοδευτικά.',
+  ],
+  Μαγειρευτά: [
+    'Παραδοσιακός μουσακάς με στρώσεις λαχανικών και κρεμώδη μπεσαμέλ.',
+    'Παστίτσιο φούρνου με μακαρόνια, κιμά και μπεσαμέλ.',
+    'Γεμιστές ντομάτες και πιπεριές με αρωματικό ρύζι.',
+    'Κοτόπουλο λεμονάτο φούρνου με πατάτες.',
+    'Μοσχάρι μαγειρεμένο αργά σε πλούσια σάλτσα ντομάτας.',
+    'Φασολάκια μαγειρεμένα με ντομάτα και μυρωδικά.',
+    'Γιουβαρλάκια με ρύζι σε ζεστό, λεμονάτο ζωμό.',
+    'Σπανακόρυζο με φρέσκο σπανάκι, ρύζι και λεμόνι.',
+    'Σούπα φακής με καρότο και αρωματικά.',
+    'Λαχανικά φούρνου με πατάτα, κολοκύθι και ντομάτα.',
+  ],
+  Sushi: [
+    'Roll με καβούρι, αβοκάντο και αγγούρι.',
+    'Roll με σολομό και αβοκάντο, τυλιγμένο σε ρύζι sushi.',
+    'Λεπτές μπουκιές τόνου με ρύζι και φύκι nori.',
+    'Roll σολομού με αβοκάντο και γλυκιά σάλτσα.',
+    'Σολομός και κρεμώδες τυρί σε κλασικό roll.',
+    'Τραγανή γαρίδα tempura με ρύζι και σάλτσα.',
+    'Φρέσκες φέτες σολομού πάνω σε μπαλάκια ρυζιού.',
+    'Τόνος με πικάντικη σως σε ρολό με ρύζι.',
+    'Vegetarian roll με αγγούρι, αβοκάντο και λαχανικά.',
+    'Ποικιλία 12 τεμαχίων με διαφορετικά rolls και nigiri.',
+  ],
+  Σαλάτες: [
+    'Τραγανό μαρούλι με κοτόπουλο, κρουτόν και dressing Caesar.',
+    'Ντομάτα, αγγούρι, ελιές και φέτα σε χωριάτικη σαλάτα.',
+    'Θρεπτική κινόα με αβοκάντο και φρέσκα λαχανικά.',
+    'Κρητικός ντάκος με ντομάτα, φέτα και ελαιόλαδο.',
+    'Τρυφερό σπανάκι με φράουλα και ελαφρύ dressing.',
+    'Τόνος, καλαμπόκι και φρέσκα πράσινα λαχανικά.',
+    'Ρόκα με παρμεζάνα και δροσερό dressing.',
+    'Φρέσκια σαλάτα με τραγανά φαλάφελ και χούμους.',
+    'Κοτόπουλο με γλυκό dressing μελιού και μουστάρδας.',
+    'Πράσινα λαχανικά με κατσικίσιο τυρί και ξηρούς καρπούς.',
+  ],
+  'Plant based': [
+    'Vegan burger με μανιτάρια και φυτικό μπιφτέκι.',
+    'Τραγανά φαλάφελ με κρεμώδες χούμους.',
+    'Burrito με μαύρα φασόλια, ρύζι και λαχανικά.',
+    'Φακές με ψητά εποχικά λαχανικά.',
+    'Tofu teriyaki με ρύζι και λαχανικά.',
+    'Ρεβίθια σε αρωματικό κάρυ με γάλα καρύδας.',
+    'Ζυμαρικά με φυτικό πέστο και μυρωδικά.',
+    'Τραγανά vegan nuggets με πατάτες.',
+    'Μανιτάρι portobello ψημένο στη σχάρα.',
+    'Smoothie bowl με φρούτα και τραγανή γκρανόλα.',
+  ],
+  Καφές: [
+    'Διπλός espresso χτυπημένος με πάγο.',
+    'Κρύος cappuccino με espresso και αφρόγαλα.',
+    'Διπλός espresso με έντονο άρωμα και γεμάτη γεύση.',
+    'Espresso με ζεστό γάλα και βελούδινο αφρό.',
+    'Ελληνικός καφές, αργά ψημένος στο μπρίκι.',
+    'Αρωματικός καφές φίλτρου, ιδανικός για κάθε στιγμή.',
+    'Espresso με λεπτό στρώμα ζεστού γάλακτος.',
+    'Latte με γάλα και άρωμα καραμέλας.',
+    'Matcha με κρεμώδες γάλα και απαλή γεύση.',
+    'Ζεστή σοκολάτα με πλούσια, βελούδινη υφή.',
+  ],
+  Γλυκό: [
+    'Κρεμώδες cheesecake με γλυκιά επικάλυψη φράουλας.',
+    'Σοκολατένιο κέικ με πλούσια γεύση κακάο.',
+    'Σουδάκια με κρέμα και επικάλυψη σοκολάτας.',
+    'Κλασικό ιταλικό γλυκό με καφέ και κρέμα mascarpone.',
+    'Μηλόπιτα με κανέλα και τραγανή βάση.',
+    'Κρέπα με σοκολάτα και γλυκιά γέμιση.',
+    'Τραγανή βάφλα με πραλίνα σοκολάτας.',
+    'Λεπτές στρώσεις φύλλου με κρέμα patisserie.',
+    'Ζεστό κέικ σοκολάτας με ρευστή καρδιά.',
+    'Τρεις μπάλες παγωτού σε γεύσεις ημέρας.',
+  ],
+  Ζυμαρικά: [
+    'Spaghetti με κρεμώδη σάλτσα, αυγό και παρμεζάνα.',
+    'Penne με πικάντικη σάλτσα ντομάτας και μυρωδικά.',
+    'Tagliatelle με απαλή σάλτσα κρέμας.',
+    'Στρώσεις ζυμαρικών με κιμά, σάλτσα και μπεσαμέλ.',
+    'Ravioli γεμιστά με ricotta και μυρωδικά.',
+    'Linguine με πέστο βασιλικού και παρμεζάνα.',
+    'Penne με πλούσια σάλτσα από τέσσερα τυριά.',
+    'Spaghetti με σκόρδο, ελαιόλαδο και μπούκοβο.',
+    'Gnocchi με σάλτσα ντομάτας και φρέσκα μυρωδικά.',
+    'Fettuccine με μανιτάρια και κρεμώδη σάλτσα.',
+  ],
+  Μεξικάνικο: [
+    'Tacos με μαριναρισμένο κρέας, κρεμμύδι και salsa.',
+    'Burrito με κοτόπουλο, ρύζι, φασόλια και salsa.',
+    'Quesadilla με μοσχάρι και λιωμένο τυρί.',
+    'Τραγανά nachos με guacamole και συνοδευτικές σάλτσες.',
+    'Bowl με ρύζι, φασόλια, λαχανικά και salsa.',
+    'Tacos με γαρίδες, λάιμ και φρέσκα λαχανικά.',
+    'Λαχανικά σχάρας με πιπεριές και μεξικάνικα μυρωδικά.',
+    'Quesadilla κοτόπουλου με λιωμένο τυρί.',
+    'Μοσχαρίσιος κιμάς με φασόλια και πικάντικη σάλτσα.',
+    'Nachos με πλούσια toppings και λιωμένο τυρί.',
+  ],
+};
+
 const productPrices = {
   Pizza: 8.5,
   Burger: 7.9,
@@ -124,6 +259,32 @@ const productPrices = {
   Ζυμαρικά: 8.2,
   Μεξικάνικο: 6.9,
   Γλυκό: 4.2,
+};
+const extraIngredientsByCategory = {
+  Pizza: ['Έξτρα μοτσαρέλα', 'Πεπερόνι', 'Μανιτάρια', 'Ελιές', 'Πιπεριές', 'Καλαμπόκι'],
+  Burger: ['Έξτρα cheddar', 'Bacon', 'Αβοκάντο', 'Καραμελωμένο κρεμμύδι', 'Μανιτάρια', 'Jalapeños'],
+  Σουβλάκι: ['Έξτρα πίτα', 'Πατάτες', 'Τζατζίκι', 'Κρεμμύδι', 'Ντομάτα', 'Έξτρα καλαμάκι'],
+  Μαγειρευτά: ['Πατάτες τηγανητές', 'Ρύζι', 'Φέτα', 'Ψωμί', 'Σαλάτα ημέρας', 'Επιπλέον σάλτσα'],
+  Sushi: ['Τζίντζερ', 'Wasabi', 'Σάλτσα σόγιας', 'Έξτρα σολομός', 'Αβοκάντο', 'Σουσάμι'],
+  Σαλάτες: ['Κοτόπουλο', 'Αβοκάντο', 'Φέτα', 'Κρουτόν', 'Καλαμπόκι', 'Επιπλέον dressing'],
+  'Plant based': ['Vegan τυρί', 'Αβοκάντο', 'Tofu', 'Φαλάφελ', 'Χούμους', 'Ξηροί καρποί'],
+  Καφές: ['Έξτρα espresso shot', 'Γάλα βρώμης', 'Γάλα αμυγδάλου', 'Σιρόπι βανίλιας', 'Σιρόπι καραμέλας', 'Σαντιγί'],
+  Γλυκό: ['Πραλίνα σοκολάτας', 'Μπισκότο', 'Φράουλες', 'Μπανάνα', 'Παγωτό', 'Σαντιγί'],
+  Ζυμαρικά: ['Έξτρα παρμεζάνα', 'Κοτόπουλο', 'Μανιτάρια', 'Μπέικον', 'Πιπεριές', 'Επιπλέον σάλτσα'],
+  Μεξικάνικο: ['Guacamole', 'Sour cream', 'Cheddar', 'Jalapeños', 'Μαύρα φασόλια', 'Pico de gallo'],
+};
+const removableIngredientsByCategory = {
+  Pizza: ['Σάλτσα ντομάτας', 'Τυρί', 'Πεπερόνι', 'Μανιτάρια', 'Ελιές', 'Κρεμμύδι'],
+  Burger: ['Τυρί', 'Bacon', 'Μαρούλι', 'Ντομάτα', 'Κρεμμύδι', 'Σως'],
+  Σουβλάκι: ['Τζατζίκι', 'Ντομάτα', 'Κρεμμύδι', 'Πατάτες', 'Πίτα'],
+  Μαγειρευτά: ['Πατάτες', 'Ρύζι', 'Σάλτσα', 'Κρεμμύδι', 'Τυρί', 'Μυρωδικά'],
+  Sushi: ['Αβοκάντο', 'Αγγούρι', 'Σολομός', 'Τόνος', 'Σουσάμι', 'Πικάντικη σως'],
+  Σαλάτες: ['Κοτόπουλο', 'Φέτα', 'Κρουτόν', 'Καλαμπόκι', 'Κρεμμύδι', 'Dressing'],
+  'Plant based': ['Tofu', 'Φαλάφελ', 'Χούμους', 'Αβοκάντο', 'Vegan τυρί', 'Ξηροί καρποί'],
+  Καφές: ['Ζάχαρη', 'Γάλα', 'Πάγος', 'Σιρόπι', 'Σαντιγί'],
+  Γλυκό: ['Σοκολάτα', 'Πραλίνα', 'Μπανάνα', 'Φράουλες', 'Σαντιγί', 'Παγωτό'],
+  Ζυμαρικά: ['Παρμεζάνα', 'Μπέικον', 'Μανιτάρια', 'Κοτόπουλο', 'Σάλτσα', 'Πιπεριές'],
+  Μεξικάνικο: ['Κρεμμύδι', 'Cheddar', 'Guacamole', 'Jalapeños', 'Κοτόπουλο', 'Sour cream'],
 };
 const productImages = {
   Pizza: ['photo-1571407970349-bc81e7e96d47', 'photo-1513104890138-7c749659a591', 'photo-1593560708920-61dd98c46a4e', 'photo-1579751626657-72bc17010498'],
@@ -143,12 +304,15 @@ const products = Object.entries(productMenus).flatMap(([category, names]) =>
     id: `${category}-${index}`,
     name,
     category,
+    description: productDescriptions[category][index],
     price: productPrices[category] + index * 0.65,
     image: productImages[category][index % productImages[category].length],
   })),
 );
 
-const imageUrl = (id, width = 720) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${width}&q=85`;
+const imageUrl = (image, width = 720) => image.startsWith('/')
+  ? image
+  : `https://images.unsplash.com/${image}?auto=format&fit=crop&w=${width}&q=85`;
 
 function App() {
   const [activeCategory, setActiveCategory] = useState('Όλα');
@@ -158,6 +322,10 @@ function App() {
   const cartCount = cartItems.reduce((count, item) => count + item.quantity, 0);
   const [favorites, setFavorites] = useState([]);
   const [cartOpen, setCartOpen] = useState(false);
+  const [selectedProduct, setSelectedProduct] = useState(null);
+  const [selectedRemovals, setSelectedRemovals] = useState([]);
+  const [selectedExtras, setSelectedExtras] = useState([]);
+  const [productNote, setProductNote] = useState('');
   const [checkoutStep, setCheckoutStep] = useState('cart');
   const [paymentMethod, setPaymentMethod] = useState('cash');
   const [customerName, setCustomerName] = useState('');
@@ -181,19 +349,63 @@ function App() {
 
   const cartSubtotal = cartItems.reduce((total, item) => total + item.price * item.quantity, 0);
 
-  const addToCart = (product) => {
+  const addToCart = (product, customization = {}) => {
+    const item = {
+      ...product,
+      removedIngredients: customization.removedIngredients ?? [],
+      addedIngredients: customization.addedIngredients ?? [],
+      productNote: customization.productNote ?? '',
+    };
+    const cartKey = JSON.stringify([
+      product.id,
+      item.removedIngredients,
+      item.addedIngredients,
+      item.productNote,
+    ]);
+
     setCartItems((current) => {
-      const existing = current.find((item) => item.id === product.id);
+      const existing = current.find((cartItem) => cartItem.cartKey === cartKey);
       return existing
-        ? current.map((item) => item.id === product.id ? { ...item, quantity: item.quantity + 1 } : item)
-        : [...current, { ...product, quantity: 1 }];
+        ? current.map((cartItem) => cartItem.cartKey === cartKey ? { ...cartItem, quantity: cartItem.quantity + 1 } : cartItem)
+        : [...current, { ...item, cartKey, quantity: 1 }];
     });
   };
 
-  const updateCartQuantity = (productId, change) => {
+  const updateCartQuantity = (cartKey, change) => {
     setCartItems((current) => current
-      .map((item) => item.id === productId ? { ...item, quantity: item.quantity + change } : item)
+      .map((item) => item.cartKey === cartKey ? { ...item, quantity: item.quantity + change } : item)
       .filter((item) => item.quantity > 0));
+  };
+
+  const openProductDetails = (product) => {
+    setSelectedProduct(product);
+    setSelectedRemovals([]);
+    setSelectedExtras([]);
+    setProductNote('');
+  };
+
+  const toggleRemovedIngredient = (ingredient) => {
+    setSelectedRemovals((current) => current.includes(ingredient)
+      ? current.filter((item) => item !== ingredient)
+      : [...current, ingredient]);
+  };
+
+  const toggleExtraIngredient = (ingredient) => {
+    setSelectedExtras((current) => current.includes(ingredient)
+      ? current.filter((item) => item !== ingredient)
+      : [...current, ingredient]);
+  };
+
+  const addCustomizedProduct = (event) => {
+    event.preventDefault();
+    if (!selectedProduct) return;
+
+    addToCart(selectedProduct, {
+      removedIngredients: selectedRemovals,
+      addedIngredients: selectedExtras,
+      productNote: productNote.trim(),
+    });
+    setSelectedProduct(null);
   };
 
   const selectCategory = (category) => {
@@ -285,11 +497,12 @@ function App() {
           <div className="products-grid">
             {visibleProducts.map((product) => (
               <article className="product-card" key={product.id}>
-                <div className="product-image-wrap"><img src={imageUrl(product.image)} alt={product.name} loading="lazy" /></div>
+                <div className="product-image-wrap"><button className="product-image-button" type="button" onClick={() => openProductDetails(product)} aria-label={`Λεπτομέρειες για ${product.name}`}><img src={imageUrl(product.image)} alt={product.name} loading="lazy" /></button></div>
                 <div className="product-info">
                   <span className="product-category">{product.category}</span>
-                  <h3>{product.name}</h3>
-                  <div className="product-buy-row"><strong>{product.price.toFixed(2)}€</strong><button type="button" className="quick-add" onClick={() => addToCart(product)} aria-label={`Προσθήκη ${product.name} στο καλάθι`}><Plus size={16} /></button></div>
+                  <h3><button className="product-name-button" type="button" onClick={() => openProductDetails(product)}>{product.name}</button></h3>
+                  <p className="product-description">{product.description}</p>
+                  <div className="product-buy-row"><strong>{product.price.toFixed(2)}€</strong><button type="button" className="product-details-button" onClick={() => openProductDetails(product)}>Προσαρμογή</button></div>
                 </div>
               </article>
             ))}
@@ -314,6 +527,46 @@ function App() {
 
       <footer className="site-footer"><a className="brand footer-brand" href="#top"><span className="brand-mark"><span /></span><span>στο<span className="brand-word-accent">πιάτο</span></span></a><span>Τοπικές γεύσεις, κάθε μέρα.</span><span className="footer-copy">© 2025 Στο Πιάτο</span></footer>
 
+      {selectedProduct && (
+        <div className="modal-backdrop product-modal-backdrop" onClick={() => setSelectedProduct(null)}>
+          <section className="product-detail-panel" role="dialog" aria-modal="true" aria-labelledby="product-detail-title" onClick={(event) => event.stopPropagation()}>
+            <div className="product-detail-top">
+              <span className="section-kicker">ΠΡΟΣΑΡΜΟΣΕ ΤΗΝ ΠΑΡΑΓΓΕΛΙΑ ΣΟΥ</span>
+              <button type="button" className="close-cart" onClick={() => setSelectedProduct(null)} aria-label="Κλείσιμο"><X size={20} /></button>
+            </div>
+            <div className="product-detail-summary">
+              <img src={imageUrl(selectedProduct.image, 640)} alt={selectedProduct.name} />
+              <div><span className="product-category">{selectedProduct.category}</span><h2 id="product-detail-title">{selectedProduct.name}</h2><p className="product-detail-description">{selectedProduct.description}</p><strong>{selectedProduct.price.toFixed(2)}€</strong></div>
+            </div>
+            <form className="product-customization-form" onSubmit={addCustomizedProduct}>
+              <fieldset className="extra-ingredient-fieldset">
+                <legend>Υλικά για αφαίρεση · επίλεξε όσα θέλεις</legend>
+                <ul className="extra-ingredient-list">
+                  {removableIngredientsByCategory[selectedProduct.category].map((ingredient) => (
+                    <li key={ingredient}>
+                      <label><input type="checkbox" checked={selectedRemovals.includes(ingredient)} onChange={() => toggleRemovedIngredient(ingredient)} /><span>{ingredient}</span></label>
+                    </li>
+                  ))}
+                </ul>
+              </fieldset>
+              <fieldset className="extra-ingredient-fieldset">
+                <legend>Επιπλέον υλικά · επίλεξε όσα θέλεις</legend>
+                <ul className="extra-ingredient-list">
+                  {extraIngredientsByCategory[selectedProduct.category].map((ingredient) => (
+                    <li key={ingredient}>
+                      <label><input type="checkbox" checked={selectedExtras.includes(ingredient)} onChange={() => toggleExtraIngredient(ingredient)} /><span>{ingredient}</span></label>
+                    </li>
+                  ))}
+                </ul>
+              </fieldset>
+              <label><span>Σημείωση για το προϊόν</span><textarea value={productNote} onChange={(event) => setProductNote(event.target.value)} placeholder="π.χ. καλοψημένο, χωρίς αλάτι..." /></label>
+              <p className="product-customization-note">Οι αλλαγές υλικών δεν αλλάζουν την τιμή σε αυτή τη demo έκδοση.</p>
+              <button className="checkout-button" type="submit">Προσθήκη στο καλάθι · {selectedProduct.price.toFixed(2)}€ <Plus size={17} /></button>
+            </form>
+          </section>
+        </div>
+      )}
+
       {cartOpen && (
         <div className="modal-backdrop" onClick={closeCart}>
           <section className="cart-panel" role="dialog" aria-modal="true" aria-labelledby="cart-title" onClick={(event) => event.stopPropagation()}>
@@ -330,10 +583,14 @@ function App() {
                 <>
                   <div className="cart-items">
                     {cartItems.map((item) => (
-                      <div className="cart-item" key={item.id}>
+                      <div className="cart-item" key={item.cartKey}>
                         <img className="cart-item-image" src={imageUrl(item.image, 120)} alt="" />
-                        <div className="cart-item-copy"><strong>{item.name}</strong><small>{item.category} · {item.price.toFixed(2)}€</small></div>
-                        <div className="quantity-control"><button type="button" onClick={() => updateCartQuantity(item.id, -1)} aria-label={`Αφαίρεση ${item.name}`}><Minus size={14} /></button><span>{item.quantity}</span><button type="button" onClick={() => updateCartQuantity(item.id, 1)} aria-label={`Προσθήκη ${item.name}`}><Plus size={14} /></button></div>
+                        <div className="cart-item-copy"><strong>{item.name}</strong><small>{item.category} · {item.price.toFixed(2)}€</small>
+                          {item.removedIngredients.length > 0 && <small>Χωρίς: {item.removedIngredients.join(', ')}</small>}
+                          {item.addedIngredients.length > 0 && <small>Επιπλέον: {item.addedIngredients.join(', ')}</small>}
+                          {item.productNote && <small>Σημείωση: {item.productNote}</small>}
+                        </div>
+                        <div className="quantity-control"><button type="button" onClick={() => updateCartQuantity(item.cartKey, -1)} aria-label={`Αφαίρεση ${item.name}`}><Minus size={14} /></button><span>{item.quantity}</span><button type="button" onClick={() => updateCartQuantity(item.cartKey, 1)} aria-label={`Προσθήκη ${item.name}`}><Plus size={14} /></button></div>
                       </div>
                     ))}
                   </div>
