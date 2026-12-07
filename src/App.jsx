@@ -23,6 +23,9 @@ const categories = [
   { label: 'Sushi', emoji: '🍣' },
   { label: 'Καφές', emoji: '☕' },
   { label: 'Γλυκό', emoji: '🍰' },
+  { label: 'Ζυμαρικά', emoji: '🍝' },
+  { label: 'Μεξικάνικο', emoji: '🌮' },
+  { label: 'Plant based', emoji: '🥗' },
 ];
 
 const restaurants = [
@@ -56,7 +59,71 @@ const restaurants = [
     rating: '4.9', time: '20–30', price: '1,00€', offer: '−10% στα γλυκά ημέρας',
     image: 'photo-1488477181946-6428a0291777', tag: 'Κάτι γλυκό;',
   },
+  {
+    name: 'Pasta Amore', type: 'Ιταλικό · Ζυμαρικά', category: 'Ζυμαρικά',
+    rating: '4.8', time: '25–35', price: '1,50€', offer: 'Ζυμαρικά ημέρας −15%',
+    image: 'photo-1473093295043-cdd812d0e601', tag: 'Φρέσκο ζυμαρικό',
+  },
+  {
+    name: 'La Cabaña', type: 'Μεξικάνικο · Tacos', category: 'Μεξικάνικο',
+    rating: '4.7', time: '20–30', price: 'Δωρεάν', offer: 'Combo tacos από 8,90€',
+    image: 'photo-1551504734-5ee1c4a1479b', tag: 'Καυτερή προσφορά',
+  },
+  {
+    name: 'Green Corner', type: 'Σαλάτες · Plant based', category: 'Plant based',
+    rating: '4.9', time: '15–25', price: '1,00€', offer: 'Smoothie + bowl από 10€',
+    image: 'photo-1512621776951-a57141f2eefd', tag: 'Δροσερό & υγιεινό',
+  },
+  {
+    name: 'Street Souvlaki', type: 'Ελληνικό · Σουβλάκι', category: 'Σουβλάκι',
+    rating: '4.8', time: '15–25', price: 'Δωρεάν', offer: 'Μερίδα γύρου + μπύρα 9,50€',
+    image: 'photo-1529042410759-befb1204b468', tag: 'Θεσμός της γειτονιάς',
+  },
+  {
+    name: 'Tokyo Box', type: 'Ιαπωνικό · Bowls', category: 'Sushi',
+    rating: '4.6', time: '30–40', price: '1,80€', offer: '−12% σε κάθε combo',
+    image: 'photo-1547592180-85f173990554', tag: 'Wok στα κάρβουνα',
+  },
+  {
+    name: 'Dolce Vita', type: 'Ζαχαροπλαστείο · Café', category: 'Γλυκό',
+    rating: '4.7', time: '20–30', price: 'Δωρεάν', offer: 'Crepes & καφές 7,50€',
+    image: 'photo-1551024506-0bccd828d307', tag: 'Γλυκό με θέα',
+  },
 ];
+
+const productMenus = {
+  Pizza: ['Μαργαρίτα', 'Πεπερόνι', 'Τέσσερα τυριά', 'Προσούτο & ρόκα', 'BBQ κοτόπουλο', 'Χωριάτικη', 'Μανιτάρια & τρούφα', 'Σπανάκι & φέτα', 'Σαλάμι piccante', 'Vegan λαχανικών'],
+  Burger: ['Classic cheeseburger', 'Double smash burger', 'Crispy chicken burger', 'BBQ bacon burger', 'Mushroom Swiss burger', 'Spicy jalapeño burger', 'Blue cheese burger', 'Chicken avocado burger', 'Vegan beyond burger', 'Truffle parmesan burger'],
+  Σουβλάκι: ['Πίτα με χοιρινό σουβλάκι', 'Πίτα με κοτόπουλο', 'Πίτα με γύρο χοιρινό', 'Πίτα με γύρο κοτόπουλο', 'Καλαμάκι χοιρινό μερίδα', 'Καλαμάκι κοτόπουλο μερίδα', 'Σκεπαστή γύρος', 'Κεμπάπ με πίτα', 'Χαλούμι σε πίτα', 'Μερίδα mix grill'],
+  Sushi: ['California roll', 'Salmon avocado roll', 'Tuna maki', 'Dragon roll', 'Philadelphia roll', 'Ebi tempura roll', 'Salmon nigiri', 'Spicy tuna roll', 'Veggie maki', 'Sushi set 12 τεμαχίων'],
+  Καφές: ['Freddo espresso', 'Freddo cappuccino', 'Espresso διπλός', 'Cappuccino', 'Ελληνικός καφές', 'Φίλτρου', 'Flat white', 'Latte καραμέλα', 'Matcha latte', 'Σοκολάτα ζεστή'],
+  Γλυκό: ['Cheesecake φράουλα', 'Σοκολατόπιτα', 'Προφιτερόλ', 'Τιραμισού', 'Μηλόπιτα', 'Κρέπα σοκολάτα', 'Βάφλα με πραλίνα', 'Μιλφέιγ', 'Lava cake', 'Παγωτό τρεις μπάλες'],
+  Ζυμαρικά: ['Spaghetti carbonara', 'Penne arrabbiata', 'Tagliatelle alfredo', 'Lasagna bolognese', 'Ravioli ricotta', 'Pesto linguine', 'Penne quattro formaggi', 'Spaghetti aglio e olio', 'Gnocchi pomodoro', 'Fettuccine με μανιτάρια'],
+  Μεξικάνικο: ['Tacos al pastor', 'Chicken burrito', 'Beef quesadilla', 'Nachos με guacamole', 'Burrito bowl', 'Tacos με γαρίδες', 'Veggie fajitas', 'Quesadilla κοτόπουλο', 'Chili con carne', 'Loaded nachos'],
+  'Plant based': ['Buddha bowl', 'Vegan burger', 'Φαλάφελ με πίτα', 'Σαλάτα κινόα', 'Vegan burrito', 'Φακές με ψητά λαχανικά', 'Tofu teriyaki bowl', 'Ρεβιθοσαλάτα', 'Vegan pasta pesto', 'Smoothie bowl'],
+};
+
+const productImages = restaurants.map((restaurant) => restaurant.image);
+const productPrices = {
+  Pizza: 8.5,
+  Burger: 7.9,
+  Σουβλάκι: 3.5,
+  Sushi: 6.5,
+  Καφές: 2.2,
+  Γλυκό: 4.2,
+  Ζυμαρικά: 8.2,
+  Μεξικάνικο: 6.9,
+  'Plant based': 7.5,
+};
+const products = Object.entries(productMenus).flatMap(([category, names], categoryIndex) =>
+  names.map((name, index) => ({
+    id: `${category}-${index}`,
+    name,
+    category,
+    price: productPrices[category] + index * 0.65,
+    image: productImages[(categoryIndex + index) % productImages.length],
+  })),
+);
 
 const imageUrl = (id, width = 720) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${width}&q=85`;
 
@@ -64,7 +131,8 @@ function App() {
   const [activeCategory, setActiveCategory] = useState('Όλα');
   const [search, setSearch] = useState('');
   const [address, setAddress] = useState('Κουκάκι, Αθήνα');
-  const [cartCount, setCartCount] = useState(0);
+  const [cartItems, setCartItems] = useState([]);
+  const cartCount = cartItems.reduce((count, item) => count + item.quantity, 0);
   const [favorites, setFavorites] = useState([]);
   const [cartOpen, setCartOpen] = useState(false);
   const [checkoutStep, setCheckoutStep] = useState('cart');
@@ -80,6 +148,30 @@ function App() {
     const matchesSearch = !query || `${restaurant.name} ${restaurant.type} ${restaurant.category}`.toLocaleLowerCase('el').includes(query);
     return matchesCategory && matchesSearch;
   }), [activeCategory, search]);
+
+  const visibleProducts = useMemo(() => products.filter((product) => {
+    const matchesCategory = activeCategory === 'Όλα' || product.category === activeCategory;
+    const query = search.trim().toLocaleLowerCase('el');
+    const matchesSearch = !query || `${product.name} ${product.category}`.toLocaleLowerCase('el').includes(query);
+    return matchesCategory && matchesSearch;
+  }), [activeCategory, search]);
+
+  const cartSubtotal = cartItems.reduce((total, item) => total + item.price * item.quantity, 0);
+
+  const addToCart = (product) => {
+    setCartItems((current) => {
+      const existing = current.find((item) => item.id === product.id);
+      return existing
+        ? current.map((item) => item.id === product.id ? { ...item, quantity: item.quantity + 1 } : item)
+        : [...current, { ...product, quantity: 1 }];
+    });
+  };
+
+  const updateCartQuantity = (productId, change) => {
+    setCartItems((current) => current
+      .map((item) => item.id === productId ? { ...item, quantity: item.quantity + change } : item)
+      .filter((item) => item.quantity > 0));
+  };
 
   const toggleFavorite = (name) => {
     setFavorites((current) => current.includes(name)
@@ -100,7 +192,7 @@ function App() {
     event.preventDefault();
     setOrderNumber(`ΠΤ-${String(Date.now()).slice(-6)}`);
     setCheckoutStep('success');
-    setCartCount(0);
+    setCartItems([]);
   };
 
   return (
@@ -157,12 +249,32 @@ function App() {
           </div>
         </section>
 
+        <section className="products-section" id="products" aria-label="Προϊόντα ανά κατηγορία">
+          <div className="restaurant-heading">
+            <div><span className="section-kicker">{activeCategory === 'Όλα' ? '10 ΠΡΟΪΟΝΤΑ ΑΝΑ ΚΑΤΗΓΟΡΙΑ' : '10 ΠΡΟΪΟΝΤΑ'}</span><h2>Το μενού <em>{activeCategory === 'Όλα' ? 'της γειτονιάς' : activeCategory}</em></h2><p>{visibleProducts.length} προϊόντα διαθέσιμα</p></div>
+            <div className="restaurant-tools"><label className="restaurant-search"><Search size={16} /><input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Ψάξε προϊόν..." aria-label="Αναζήτηση προϊόντος" />{search && <button type="button" onClick={() => setSearch('')} aria-label="Καθαρισμός αναζήτησης"><X size={15} /></button>}</label></div>
+          </div>
+          <div className="products-grid">
+            {visibleProducts.map((product) => (
+              <article className="product-card" key={product.id}>
+                <div className="product-image-wrap"><img src={imageUrl(product.image)} alt={product.name} loading="lazy" /></div>
+                <div className="product-info">
+                  <span className="product-category">{product.category}</span>
+                  <h3>{product.name}</h3>
+                  <div className="product-buy-row"><strong>{product.price.toFixed(2)}€</strong><button type="button" className="quick-add" onClick={() => addToCart(product)} aria-label={`Προσθήκη ${product.name} στο καλάθι`}><Plus size={16} /></button></div>
+                </div>
+              </article>
+            ))}
+          </div>
+          {visibleProducts.length === 0 && <div className="empty-results"><span>🔎</span><h3>Δεν βρήκαμε προϊόντα.</h3><p>Δοκίμασε άλλη αναζήτηση ή κατηγορία.</p><button type="button" onClick={() => { setSearch(''); setActiveCategory('Όλα'); }}>Καθαρισμός φίλτρων</button></div>}
+        </section>
+
         <section className="restaurants-section" id="restaurants">
-          <div className="restaurant-heading"><div><span className="section-kicker">ΔΙΑΛΕΓΜΕΝΑ ΓΙΑ ΣΕΝΑ</span><h2>Νόστιμες <em>αφίξεις</em></h2><p>Τα αγαπημένα της γειτονιάς, ένα κλικ μακριά.</p></div><div className="restaurant-tools"><label className="restaurant-search"><Search size={16} /><input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Ψάξε εστιατόριο..." aria-label="Αναζήτηση εστιατορίου" />{search && <button type="button" onClick={() => setSearch('')} aria-label="Καθαρισμός αναζήτησης"><X size={15} /></button>}</label><button className="filter-button" type="button" aria-label="Φίλτρα"><SlidersHorizontal size={17} /></button></div></div>
+          <div className="restaurant-heading"><div><span className="section-kicker">ΔΙΑΛΕΓΜΕΝΑ ΓΙΑ ΣΕΝΑ</span><h2>Νόστιμες <em>αφίξεις</em></h2><p>Τα αγαπημένα της γειτονιάς, ένα κλικ μακριά.</p></div><div className="restaurant-tools"><button className="filter-button" type="button" aria-label="Φίλτρα"><SlidersHorizontal size={17} /></button></div></div>
           <div className="restaurant-grid">
             {visibleRestaurants.map((restaurant) => <article className="restaurant-card" key={restaurant.name}>
               <div className="restaurant-image-wrap"><img src={imageUrl(restaurant.image)} alt={`Πιάτο από το ${restaurant.name}`} loading="lazy" /><span className="restaurant-tag">{restaurant.tag}</span><button className={`favorite-button ${favorites.includes(restaurant.name) ? 'is-favorite' : ''}`} type="button" onClick={() => toggleFavorite(restaurant.name)} aria-label={favorites.includes(restaurant.name) ? 'Αφαίρεση από αγαπημένα' : 'Προσθήκη στα αγαπημένα'}><Heart size={17} fill={favorites.includes(restaurant.name) ? 'currentColor' : 'none'} /></button><span className="offer-ribbon">{restaurant.offer}</span></div>
-              <div className="restaurant-info"><div className="restaurant-title-row"><div><h3>{restaurant.name}</h3><span className="restaurant-type">{restaurant.type}</span></div><span className="rating"><Star size={14} fill="currentColor" /> {restaurant.rating}</span></div><div className="restaurant-meta"><span><Clock3 size={14} /> {restaurant.time}′</span><i /><span>{restaurant.price} μεταφορικά</span><button type="button" className="quick-add" onClick={() => setCartCount((count) => count + 1)} aria-label={`Προσθήκη από ${restaurant.name}`}><Plus size={16} /></button></div></div>
+              <div className="restaurant-info"><div className="restaurant-title-row"><div><h3>{restaurant.name}</h3><span className="restaurant-type">{restaurant.type}</span></div><span className="rating"><Star size={14} fill="currentColor" /> {restaurant.rating}</span></div><div className="restaurant-meta"><span><Clock3 size={14} /> {restaurant.time}′</span><i /><span>{restaurant.price} μεταφορικά</span><button type="button" className="quick-add" onClick={() => addToCart(products.find((product) => product.category === restaurant.category))} aria-label={`Προσθήκη προϊόντος από ${restaurant.name}`}><Plus size={16} /></button></div></div>
             </article>)}
           </div>
           {visibleRestaurants.length === 0 && <div className="empty-results"><span>🔎</span><h3>Δεν βρήκαμε κάτι εδώ.</h3><p>Δοκίμασε άλλη αναζήτηση ή κατηγορία.</p><button type="button" onClick={() => { setSearch(''); setActiveCategory('Όλα'); }}>Καθαρισμός φίλτρων</button></div>}
@@ -188,8 +300,16 @@ function App() {
             {checkoutStep === 'cart' && (
               cartCount > 0 ? (
                 <>
-                  <div className="cart-item"><span className="cart-item-icon">🥡</span><div><strong>Επιλογές γειτονιάς</strong><small>{cartCount} προσθήκες από εστιατόρια</small></div><div className="quantity-control"><button type="button" onClick={() => setCartCount((count) => Math.max(0, count - 1))} aria-label="Αφαίρεση"><Minus size={14} /></button><span>{cartCount}</span><button type="button" onClick={() => setCartCount((count) => count + 1)} aria-label="Προσθήκη"><Plus size={14} /></button></div></div>
-                  <div className="cart-summary"><span>Υποσύνολο</span><strong>~ {(cartCount * 12.5).toFixed(2)}€</strong></div>
+                  <div className="cart-items">
+                    {cartItems.map((item) => (
+                      <div className="cart-item" key={item.id}>
+                        <img className="cart-item-image" src={imageUrl(item.image, 120)} alt="" />
+                        <div className="cart-item-copy"><strong>{item.name}</strong><small>{item.category} · {item.price.toFixed(2)}€</small></div>
+                        <div className="quantity-control"><button type="button" onClick={() => updateCartQuantity(item.id, -1)} aria-label={`Αφαίρεση ${item.name}`}><Minus size={14} /></button><span>{item.quantity}</span><button type="button" onClick={() => updateCartQuantity(item.id, 1)} aria-label={`Προσθήκη ${item.name}`}><Plus size={14} /></button></div>
+                      </div>
+                    ))}
+                  </div>
+                  <div className="cart-summary"><span>Υποσύνολο</span><strong>{cartSubtotal.toFixed(2)}€</strong></div>
                   <button className="checkout-button" type="button" onClick={() => setCheckoutStep('checkout')}>Συνέχεια στην παραγγελία <ArrowRight size={17} /></button>
                 </>
               ) : (
