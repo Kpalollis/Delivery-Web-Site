@@ -173,6 +173,11 @@ function App() {
       .filter((item) => item.quantity > 0));
   };
 
+  const selectCategory = (category) => {
+    setActiveCategory(category);
+    document.getElementById('products')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+
   const toggleFavorite = (name) => {
     setFavorites((current) => current.includes(name)
       ? current.filter((favorite) => favorite !== name)
@@ -243,9 +248,9 @@ function App() {
         </section>
 
         <section className="category-section" aria-label="Κατηγορίες φαγητού">
-          <div className="section-topline"><div><span className="section-kicker">ΤΙ ΤΡΑΒΑΕΙ Η ΟΡΕΞΗ ΣΟΥ;</span><h2>Κάτι καλό, <em>κάπου εδώ.</em></h2></div><button className="text-action" type="button" onClick={() => setActiveCategory('Όλα')}>Όλες οι κατηγορίες <ArrowRight size={16} /></button></div>
+          <div className="section-topline"><div><span className="section-kicker">ΤΙ ΤΡΑΒΑΕΙ Η ΟΡΕΞΗ ΣΟΥ;</span><h2>Κάτι καλό, <em>κάπου εδώ.</em></h2></div><button className="text-action" type="button" onClick={() => selectCategory('Όλα')}>Όλες οι κατηγορίες <ArrowRight size={16} /></button></div>
           <div className="category-list">
-            {categories.map((category) => <button key={category.label} type="button" className={`category-item ${activeCategory === category.label ? 'selected' : ''}`} onClick={() => setActiveCategory(category.label)}><span className="category-emoji">{category.emoji}</span><span>{category.label}</span></button>)}
+            {categories.map((category) => <button key={category.label} type="button" className={`category-item ${activeCategory === category.label ? 'selected' : ''}`} aria-pressed={activeCategory === category.label} onClick={() => selectCategory(category.label)}><span className="category-emoji">{category.emoji}</span><span>{category.label}</span></button>)}
           </div>
         </section>
 
