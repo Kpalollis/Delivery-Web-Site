@@ -17,6 +17,7 @@ import {
 
 const categories = [
   { label: 'Όλα', emoji: '🍽️' },
+  { label: 'Σαλάτες', emoji: '🥗' },
   { label: 'Pizza', emoji: '🍕' },
   { label: 'Burger', emoji: '🍔' },
   { label: 'Σουβλάκι', emoji: '🥙' },
@@ -75,6 +76,11 @@ const restaurants = [
     image: 'photo-1512621776951-a57141f2eefd', tag: 'Δροσερό & υγιεινό',
   },
   {
+    name: 'Fresh Bowl', type: 'Σαλάτες · Υγιεινά γεύματα', category: 'Σαλάτες',
+    rating: '4.8', time: '15–25', price: '1,00€', offer: '−10% στις σαλάτες ημέρας',
+    image: 'photo-1512621776951-a57141f2eefd', tag: 'Φρέσκα υλικά',
+  },
+  {
     name: 'Street Souvlaki', type: 'Ελληνικό · Σουβλάκι', category: 'Σουβλάκι',
     rating: '4.8', time: '15–25', price: 'Δωρεάν', offer: 'Μερίδα γύρου + μπύρα 9,50€',
     image: 'photo-1529042410759-befb1204b468', tag: 'Θεσμός της γειτονιάς',
@@ -92,6 +98,7 @@ const restaurants = [
 ];
 
 const productMenus = {
+  Σαλάτες: ['Caesar με κοτόπουλο', 'Ελληνική χωριάτικη', 'Σαλάτα κινόα με αβοκάντο', 'Ντάκος Κρήτης', 'Σπανάκι με φράουλα', 'Τόνος με καλαμπόκι', 'Ρόκα με παρμεζάνα', 'Σαλάτα με φαλάφελ', 'Κοτόπουλο με μέλι και μουστάρδα', 'Πράσινη σαλάτα με κατσικίσιο τυρί'],
   Pizza: ['Μαργαρίτα', 'Πεπερόνι', 'Τέσσερα τυριά', 'Προσούτο & ρόκα', 'BBQ κοτόπουλο', 'Χωριάτικη', 'Μανιτάρια & τρούφα', 'Σπανάκι & φέτα', 'Σαλάμι piccante', 'Vegan λαχανικών'],
   Burger: ['Classic cheeseburger', 'Double smash burger', 'Crispy chicken burger', 'BBQ bacon burger', 'Mushroom Swiss burger', 'Spicy jalapeño burger', 'Blue cheese burger', 'Chicken avocado burger', 'Vegan beyond burger', 'Truffle parmesan burger'],
   Σουβλάκι: ['Πίτα με χοιρινό σουβλάκι', 'Πίτα με κοτόπουλο', 'Πίτα με γύρο χοιρινό', 'Πίτα με γύρο κοτόπουλο', 'Καλαμάκι χοιρινό μερίδα', 'Καλαμάκι κοτόπουλο μερίδα', 'Σκεπαστή γύρος', 'Κεμπάπ με πίτα', 'Χαλούμι σε πίτα', 'Μερίδα mix grill'],
@@ -105,6 +112,7 @@ const productMenus = {
 
 const productImages = restaurants.map((restaurant) => restaurant.image);
 const productPrices = {
+  Σαλάτες: 6.5,
   Pizza: 8.5,
   Burger: 7.9,
   Σουβλάκι: 3.5,
