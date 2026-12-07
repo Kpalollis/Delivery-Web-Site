@@ -17,21 +17,22 @@ import {
 
 const categories = [
   { label: 'Όλα', emoji: '🍽️' },
-  { label: 'Σαλάτες', emoji: '🥗' },
   { label: 'Pizza', emoji: '🍕' },
   { label: 'Burger', emoji: '🍔' },
   { label: 'Σουβλάκι', emoji: '🥙' },
+  { label: 'Μαγειρευτά', emoji: '🍲' },
   { label: 'Sushi', emoji: '🍣' },
-  { label: 'Καφές', emoji: '☕' },
-  { label: 'Γλυκό', emoji: '🍰' },
+  { label: 'Σαλάτες', emoji: '🥗' },
+  { label: 'Plant based', emoji: '🌱' },
   { label: 'Ζυμαρικά', emoji: '🍝' },
   { label: 'Μεξικάνικο', emoji: '🌮' },
-  { label: 'Plant based', emoji: '🥗' },
+  { label: 'Καφές', emoji: '☕' },
+  { label: 'Γλυκό', emoji: '🍰' },
 ];
 
 const restaurants = [
   {
-    name: 'Γιαγιά Κική', type: 'Ελληνικό · Μαγειρευτά', category: 'Σουβλάκι',
+    name: 'Γιαγιά Κική', type: 'Ελληνικό · Μαγειρευτά', category: 'Μαγειρευτά',
     rating: '4.8', time: '20–30', price: '1,50€', offer: '−20% σε όλο το μενού',
     image: 'photo-1547592180-85f173990554', tag: 'Σπιτικό φαγητό',
   },
@@ -98,38 +99,52 @@ const restaurants = [
 ];
 
 const productMenus = {
-  Σαλάτες: ['Caesar με κοτόπουλο', 'Ελληνική χωριάτικη', 'Σαλάτα κινόα με αβοκάντο', 'Ντάκος Κρήτης', 'Σπανάκι με φράουλα', 'Τόνος με καλαμπόκι', 'Ρόκα με παρμεζάνα', 'Σαλάτα με φαλάφελ', 'Κοτόπουλο με μέλι και μουστάρδα', 'Πράσινη σαλάτα με κατσικίσιο τυρί'],
   Pizza: ['Μαργαρίτα', 'Πεπερόνι', 'Τέσσερα τυριά', 'Προσούτο & ρόκα', 'BBQ κοτόπουλο', 'Χωριάτικη', 'Μανιτάρια & τρούφα', 'Σπανάκι & φέτα', 'Σαλάμι piccante', 'Vegan λαχανικών'],
-  Burger: ['Classic cheeseburger', 'Double smash burger', 'Crispy chicken burger', 'BBQ bacon burger', 'Mushroom Swiss burger', 'Spicy jalapeño burger', 'Blue cheese burger', 'Chicken avocado burger', 'Vegan beyond burger', 'Truffle parmesan burger'],
+  Burger: ['Classic cheeseburger', 'Double smash burger', 'Crispy chicken burger', 'BBQ bacon burger', 'Mushroom Swiss burger', 'Spicy jalapeño burger', 'Blue cheese burger', 'Chicken avocado burger', 'Bacon cheddar burger', 'Truffle parmesan burger'],
   Σουβλάκι: ['Πίτα με χοιρινό σουβλάκι', 'Πίτα με κοτόπουλο', 'Πίτα με γύρο χοιρινό', 'Πίτα με γύρο κοτόπουλο', 'Καλαμάκι χοιρινό μερίδα', 'Καλαμάκι κοτόπουλο μερίδα', 'Σκεπαστή γύρος', 'Κεμπάπ με πίτα', 'Χαλούμι σε πίτα', 'Μερίδα mix grill'],
+  Μαγειρευτά: ['Μουσακάς', 'Παστίτσιο', 'Γεμιστά', 'Κοτόπουλο λεμονάτο με πατάτες', 'Μοσχάρι κοκκινιστό', 'Φασολάκια λαδερά', 'Γιουβαρλάκια', 'Σπανακόρυζο', 'Φακές σούπα', 'Μπριάμ φούρνου'],
   Sushi: ['California roll', 'Salmon avocado roll', 'Tuna maki', 'Dragon roll', 'Philadelphia roll', 'Ebi tempura roll', 'Salmon nigiri', 'Spicy tuna roll', 'Veggie maki', 'Sushi set 12 τεμαχίων'],
+  Σαλάτες: ['Caesar με κοτόπουλο', 'Ελληνική χωριάτικη', 'Σαλάτα κινόα με αβοκάντο', 'Ντάκος Κρήτης', 'Σπανάκι με φράουλα', 'Τόνος με καλαμπόκι', 'Ρόκα με παρμεζάνα', 'Σαλάτα με φαλάφελ', 'Κοτόπουλο με μέλι και μουστάρδα', 'Πράσινη σαλάτα με κατσικίσιο τυρί'],
+  'Plant based': ['Vegan burger με μανιτάρια', 'Φαλάφελ με χούμους', 'Vegan burrito με μαύρα φασόλια', 'Φακές με ψητά λαχανικά', 'Tofu teriyaki με ρύζι', 'Ρεβίθια κάρυ με καρύδα', 'Vegan pasta με πέστο', 'Vegan nuggets με πατάτες', 'Μανιτάρια portobello στη σχάρα', 'Smoothie bowl με φρούτα'],
   Καφές: ['Freddo espresso', 'Freddo cappuccino', 'Espresso διπλός', 'Cappuccino', 'Ελληνικός καφές', 'Φίλτρου', 'Flat white', 'Latte καραμέλα', 'Matcha latte', 'Σοκολάτα ζεστή'],
   Γλυκό: ['Cheesecake φράουλα', 'Σοκολατόπιτα', 'Προφιτερόλ', 'Τιραμισού', 'Μηλόπιτα', 'Κρέπα σοκολάτα', 'Βάφλα με πραλίνα', 'Μιλφέιγ', 'Lava cake', 'Παγωτό τρεις μπάλες'],
   Ζυμαρικά: ['Spaghetti carbonara', 'Penne arrabbiata', 'Tagliatelle alfredo', 'Lasagna bolognese', 'Ravioli ricotta', 'Pesto linguine', 'Penne quattro formaggi', 'Spaghetti aglio e olio', 'Gnocchi pomodoro', 'Fettuccine με μανιτάρια'],
   Μεξικάνικο: ['Tacos al pastor', 'Chicken burrito', 'Beef quesadilla', 'Nachos με guacamole', 'Burrito bowl', 'Tacos με γαρίδες', 'Veggie fajitas', 'Quesadilla κοτόπουλο', 'Chili con carne', 'Loaded nachos'],
-  'Plant based': ['Buddha bowl', 'Vegan burger', 'Φαλάφελ με πίτα', 'Σαλάτα κινόα', 'Vegan burrito', 'Φακές με ψητά λαχανικά', 'Tofu teriyaki bowl', 'Ρεβιθοσαλάτα', 'Vegan pasta pesto', 'Smoothie bowl'],
 };
 
-const productImages = restaurants.map((restaurant) => restaurant.image);
 const productPrices = {
-  Σαλάτες: 6.5,
   Pizza: 8.5,
   Burger: 7.9,
   Σουβλάκι: 3.5,
+  Μαγειρευτά: 8.5,
   Sushi: 6.5,
+  Σαλάτες: 6.5,
+  'Plant based': 7.5,
   Καφές: 2.2,
-  Γλυκό: 4.2,
   Ζυμαρικά: 8.2,
   Μεξικάνικο: 6.9,
-  'Plant based': 7.5,
+  Γλυκό: 4.2,
 };
-const products = Object.entries(productMenus).flatMap(([category, names], categoryIndex) =>
+const productImages = {
+  Pizza: ['photo-1571407970349-bc81e7e96d47', 'photo-1513104890138-7c749659a591', 'photo-1593560708920-61dd98c46a4e', 'photo-1579751626657-72bc17010498'],
+  Burger: ['photo-1568901346375-23c9450c58cd', 'photo-1550547660-d9450f859349', 'photo-1571091718767-18b5b1457add', 'photo-1561758033-d89a9ad46330'],
+  Σουβλάκι: ['photo-1529042410759-befb1204b468', 'photo-1544025162-d76694265947', 'photo-1555939594-58d7cb561ad1'],
+  Μαγειρευτά: ['photo-1547592180-85f173990554', 'photo-1476224203421-9ac39bcb3327', 'photo-1504674900247-0877df9cc836', 'photo-1547592166-23ac45744acd'],
+  Sushi: ['photo-1579871494447-9811cf80d66c', 'photo-1579584425555-c3ce17fd4351', 'photo-1553621042-f6e147245754', 'photo-1617196034796-73dfa7b1fd56'],
+  Σαλάτες: ['photo-1512621776951-a57141f2eefd', 'photo-1540420773420-3366772f4999', 'photo-1490645935967-10de6ba17061', 'photo-1546069901-ba9599a7e63c'],
+  'Plant based': ['photo-1546069901-ba9599a7e63c', 'photo-1490645935967-10de6ba17061', 'photo-1540420773420-3366772f4999', 'photo-1512621776951-a57141f2eefd'],
+  Ζυμαρικά: ['photo-1473093295043-cdd812d0e601', 'photo-1551183053-bf91a1d81141', 'photo-1473093226795-af9932fe5856', 'photo-1556761223-4c4282c73f77'],
+  Μεξικάνικο: ['photo-1551504734-5ee1c4a1479b', 'photo-1613514785940-daed07799d9b', 'photo-1565299624946-b28f40a0ae38'],
+  Καφές: ['photo-1495474472287-4d71bcdd2085', 'photo-1509042239860-f550ce710b93', 'photo-1445116572660-236099ec97a0', 'photo-1501339847302-ac426a4a7cbb'],
+  Γλυκό: ['photo-1488477181946-6428a0291777', 'photo-1551024506-0bccd828d307', 'photo-1550745165-9bc0b252726f', 'photo-1563805042-7684c019e1cb', 'photo-1578985545062-69928b1d9587'],
+};
+const products = Object.entries(productMenus).flatMap(([category, names]) =>
   names.map((name, index) => ({
     id: `${category}-${index}`,
     name,
     category,
     price: productPrices[category] + index * 0.65,
-    image: productImages[(categoryIndex + index) % productImages.length],
+    image: productImages[category][index % productImages[category].length],
   })),
 );
 
@@ -264,7 +279,7 @@ function App() {
 
         <section className="products-section" id="products" aria-label="Προϊόντα ανά κατηγορία">
           <div className="restaurant-heading">
-            <div><span className="section-kicker">{activeCategory === 'Όλα' ? '10 ΠΡΟΪΟΝΤΑ ΑΝΑ ΚΑΤΗΓΟΡΙΑ' : '10 ΠΡΟΪΟΝΤΑ'}</span><h2>Το μενού <em>{activeCategory === 'Όλα' ? 'της γειτονιάς' : activeCategory}</em></h2><p>{visibleProducts.length} προϊόντα διαθέσιμα</p></div>
+            <div><span className="section-kicker">{activeCategory === 'Όλα' ? `${products.length} ΠΡΟΪΟΝΤΑ ΣΥΝΟΛΙΚΑ` : `${productMenus[activeCategory].length} ΠΡΟΪΟΝΤΑ ΣΤΗΝ ΚΑΤΗΓΟΡΙΑ`}</span><h2>Το μενού <em>{activeCategory === 'Όλα' ? 'της γειτονιάς' : activeCategory}</em></h2><p>{visibleProducts.length} προϊόντα διαθέσιμα</p></div>
             <div className="restaurant-tools"><label className="restaurant-search"><Search size={16} /><input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Ψάξε προϊόν..." aria-label="Αναζήτηση προϊόντος" />{search && <button type="button" onClick={() => setSearch('')} aria-label="Καθαρισμός αναζήτησης"><X size={15} /></button>}</label></div>
           </div>
           <div className="products-grid">
