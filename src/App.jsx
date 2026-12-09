@@ -317,6 +317,12 @@ const imageUrl = (image, width = 720) => image.startsWith('/')
 function App() {
   const [activeCategory, setActiveCategory] = useState('Όλα');
   const [search, setSearch] = useState('');
+  const [restaurantFiltersOpen, setRestaurantFiltersOpen] = useState(false);
+  const [restaurantCategory, setRestaurantCategory] = useState('Όλα');
+  const [minimumRating, setMinimumRating] = useState('0');
+  const [freeDeliveryOnly, setFreeDeliveryOnly] = useState(false);
+  const [maximumDeliveryTime, setMaximumDeliveryTime] = useState('0');
+  const [restaurantSort, setRestaurantSort] = useState('recommended');
   const [address, setAddress] = useState('Κουκάκι, Αθήνα');
   const [cartItems, setCartItems] = useState([]);
   const cartCount = cartItems.reduce((count, item) => count + item.quantity, 0);
@@ -339,6 +345,41 @@ function App() {
     const matchesSearch = !query || `${restaurant.name} ${restaurant.type} ${restaurant.category}`.toLocaleLowerCase('el').includes(query);
     return matchesCategory && matchesSearch;
   }), [activeCategory, search]);
+
+  const filteredRestaurants = useMemo(() => {
+    const filtered = visibleRestaurants.filter((restaurant) => {
+      const matchesRestaurantCategory = restaurantCategory === 'Όλα' || restaurant.category === restaurantCategory;
+      const matchesRating = Number(restaurant.rating) >= Number(minimumRating);
+      const matchesDeliveryFee = !freeDeliveryOnly || restaurant.price === 'Δωρεάν';
+      const deliveryMinutes = Number.parseInt(restaurant.time, 10);
+      const matchesDeliveryTime = Number(maximumDeliveryTime) === 0 || deliveryMinutes <= Number(maximumDeliveryTime);
+      return matchesRestaurantCategory && matchesRating && matchesDeliveryFee && matchesDeliveryTime;
+    });
+
+    if (restaurantSort === 'rating') {
+      return filtered.sort((first, second) => Number(second.rating) - Number(first.rating));
+    }
+    if (restaurantSort === 'delivery') {
+      return filtered.sort((first, second) => Number.parseInt(first.time, 10) - Number.parseInt(second.time, 10));
+    }
+    return filtered;
+  }, [visibleRestaurants, restaurantCategory, minimumRating, freeDeliveryOnly, maximumDeliveryTime, restaurantSort]);
+
+  const activeRestaurantFilterCount = [
+    restaurantCategory !== 'Όλα',
+    minimumRating !== '0',
+    freeDeliveryOnly,
+    maximumDeliveryTime !== '0',
+    restaurantSort !== 'recommended',
+  ].filter(Boolean).length;
+
+  const resetRestaurantFilters = () => {
+    setRestaurantCategory('Όλα');
+    setMinimumRating('0');
+    setFreeDeliveryOnly(false);
+    setMaximumDeliveryTime('0');
+    setRestaurantSort('recommended');
+  };
 
   const visibleProducts = useMemo(() => products.filter((product) => {
     const matchesCategory = activeCategory === 'Όλα' || product.category === activeCategory;
@@ -511,14 +552,31 @@ function App() {
         </section>
 
         <section className="restaurants-section" id="restaurants">
-          <div className="restaurant-heading"><div><span className="section-kicker">ΔΙΑΛΕΓΜΕΝΑ ΓΙΑ ΣΕΝΑ</span><h2>Νόστιμες <em>αφίξεις</em></h2><p>Τα αγαπημένα της γειτονιάς, ένα κλικ μακριά.</p></div><div className="restaurant-tools"><button className="filter-button" type="button" aria-label="Φίλτρα"><SlidersHorizontal size={17} /></button></div></div>
+          <div className="restaurant-heading">
+            <div><span className="section-kicker">ΔΙΑΛΕΓΜΕΝΑ ΓΙΑ ΣΕΝΑ</span><h2>Νόστιμες <em>αφίξεις</em></h2><p>{filteredRestaurants.length} καταστήματα · Τα αγαπημένα της γειτονιάς, ένα κλικ μακριά.</p></div>
+            <div className="restaurant-tools">
+              <button className={`filter-button ${restaurantFiltersOpen ? 'is-active' : ''}`} type="button" aria-label="Φίλτρα καταστημάτων" aria-expanded={restaurantFiltersOpen} aria-controls="restaurant-filter-panel" onClick={() => setRestaurantFiltersOpen((open) => !open)}>
+                <SlidersHorizontal size={17} /><span>Φίλτρα{activeRestaurantFilterCount > 0 ? ` (${activeRestaurantFilterCount})` : ''}</span>
+              </button>
+            </div>
+          </div>
+          {restaurantFiltersOpen && (
+            <div className="restaurant-filter-panel" id="restaurant-filter-panel">
+              <label className="restaurant-filter-field"><span>Κατηγορία</span><select value={restaurantCategory} onChange={(event) => setRestaurantCategory(event.target.value)}><option value="Όλα">Όλες οι κατηγορίες</option>{categories.filter((category) => category.label !== 'Όλα').map((category) => <option key={category.label} value={category.label}>{category.label}</option>)}</select></label>
+              <label className="restaurant-filter-field"><span>Ελάχιστη βαθμολογία</span><select value={minimumRating} onChange={(event) => setMinimumRating(event.target.value)}><option value="0">Όλες οι βαθμολογίες</option><option value="4.5">4.5★ και πάνω</option><option value="4.8">4.8★ και πάνω</option></select></label>
+              <label className="restaurant-filter-field"><span>Μέγιστος χρόνος παράδοσης</span><select value={maximumDeliveryTime} onChange={(event) => setMaximumDeliveryTime(event.target.value)}><option value="0">Οποιοσδήποτε χρόνος</option><option value="20">Έως 20 λεπτά</option><option value="25">Έως 25 λεπτά</option><option value="30">Έως 30 λεπτά</option></select></label>
+              <label className="restaurant-filter-checkbox"><input type="checkbox" checked={freeDeliveryOnly} onChange={(event) => setFreeDeliveryOnly(event.target.checked)} /><span>Μόνο δωρεάν μεταφορικά</span></label>
+              <label className="restaurant-filter-field"><span>Ταξινόμηση</span><select value={restaurantSort} onChange={(event) => setRestaurantSort(event.target.value)}><option value="recommended">Προτεινόμενα</option><option value="rating">Υψηλότερη βαθμολογία</option><option value="delivery">Ταχύτερη παράδοση</option></select></label>
+              <button className="reset-filters-button" type="button" onClick={resetRestaurantFilters}>Καθαρισμός φίλτρων</button>
+            </div>
+          )}
           <div className="restaurant-grid">
-            {visibleRestaurants.map((restaurant) => <article className="restaurant-card" key={restaurant.name}>
+            {filteredRestaurants.map((restaurant) => <article className="restaurant-card" key={restaurant.name}>
               <div className="restaurant-image-wrap"><img src={imageUrl(restaurant.image)} alt={`Πιάτο από το ${restaurant.name}`} loading="lazy" /><span className="restaurant-tag">{restaurant.tag}</span><button className={`favorite-button ${favorites.includes(restaurant.name) ? 'is-favorite' : ''}`} type="button" onClick={() => toggleFavorite(restaurant.name)} aria-label={favorites.includes(restaurant.name) ? 'Αφαίρεση από αγαπημένα' : 'Προσθήκη στα αγαπημένα'}><Heart size={17} fill={favorites.includes(restaurant.name) ? 'currentColor' : 'none'} /></button><span className="offer-ribbon">{restaurant.offer}</span></div>
               <div className="restaurant-info"><div className="restaurant-title-row"><div><h3>{restaurant.name}</h3><span className="restaurant-type">{restaurant.type}</span></div><span className="rating"><Star size={14} fill="currentColor" /> {restaurant.rating}</span></div><div className="restaurant-meta"><span><Clock3 size={14} /> {restaurant.time}′</span><i /><span>{restaurant.price} μεταφορικά</span><button type="button" className="quick-add" onClick={() => addToCart(products.find((product) => product.category === restaurant.category))} aria-label={`Προσθήκη προϊόντος από ${restaurant.name}`}><Plus size={16} /></button></div></div>
             </article>)}
           </div>
-          {visibleRestaurants.length === 0 && <div className="empty-results"><span>🔎</span><h3>Δεν βρήκαμε κάτι εδώ.</h3><p>Δοκίμασε άλλη αναζήτηση ή κατηγορία.</p><button type="button" onClick={() => { setSearch(''); setActiveCategory('Όλα'); }}>Καθαρισμός φίλτρων</button></div>}
+          {filteredRestaurants.length === 0 && <div className="empty-results"><span>🔎</span><h3>Δεν βρήκαμε καταστήματα με αυτά τα φίλτρα.</h3><p>Άλλαξε τα κριτήρια ή καθάρισε τα φίλτρα.</p><button type="button" onClick={() => { setSearch(''); setActiveCategory('Όλα'); resetRestaurantFilters(); }}>Καθαρισμός φίλτρων</button></div>}
           <button className="load-more" type="button">Δες όλα τα εστιατόρια <ArrowRight size={16} /></button>
         </section>
 

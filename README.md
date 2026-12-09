@@ -27,6 +27,7 @@ Useful commands:
 - Browse 11 food categories, each with 10 sample products.
 - View a short description for every product.
 - Filter products and restaurants by the selected category and search query.
+- Filter restaurants by category, minimum rating, free delivery, and delivery time; sort by rating or speed.
 - Add and remove restaurants from favorites.
 - Open product details, request ingredient removals, select category-specific extras, and add preparation notes.
 - Add products to the cart, update quantities, and view the subtotal.
